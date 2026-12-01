@@ -428,9 +428,10 @@ function parseIn(str,N){
   if(/^\d+(\.\d+)?$/.test(t))return{v:parseFloat(t)};
   return{err:"Chưa đúng định dạng, ví dụ: 20 3/16 hoặc 20-3"};
 }
+const gcd=(a,b)=>b?gcd(b,a%b):a;
 function fmtParts(t,N,signed){
-  const sg=t<0?"−":(signed&&t>0?"+":""),a=Math.abs(t),w=Math.floor(a/N),p=a%N;
-  return sg+(w&&p?w+" "+p+"/"+N:w?String(w):p?p+"/"+N:"0")+" in";
+  const sg=t<0?"−":(signed&&t>0?"+":""),a=Math.abs(t),w=Math.floor(a/N),p=a%N,g=p?gcd(p,N):1,fr=p?(p/g)+"/"+(N/g):"";
+  return sg+(w&&p?w+" "+fr:w?String(w):p?fr:"0")+" in";
 }
 function calcUpdate(d){
   const N=Math.max(1,Math.min(64,parseInt(d.getElementById("cN").value)||16));
